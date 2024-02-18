@@ -94,4 +94,50 @@ for i, prediction in enumerate(predictions):
     predicted_class_label = list(test_generator.class_indices.keys())[predicted_class_index]
     print("Predicted class label:", predicted_class_label)
 ```
-# 2. 
+## 1.4. Predictions for new images
+```
+from PIL import Image
+
+# 새로운 이미지 경로 배열
+new_image_paths = [
+    "/content/drive/MyDrive/adoor/NewPredict/Predict001-circle.jpg",
+    "/content/drive/MyDrive/adoor/NewPredict/Predict002-rectangle.jpg",
+    "/content/drive/MyDrive/adoor/NewPredict/Predict003-triangle.jpg"
+    ]
+
+# 이미지 크기 조정 및 전처리
+new_image_arrays = []
+for image_path in new_image_paths:
+    # 이미지 불러오기
+    new_image = Image.open(image_path)
+    # 이미지 크기 조정
+    new_image = new_image.resize((500, 500))
+    # 이미지를 배열로 변환하여 정규화
+    new_image_array = np.array(new_image) / 255.0
+    # 배치 차원을 추가하여 모델에 입력할 수 있는 형태로 변환
+    new_image_array = np.expand_dims(new_image_array, axis=0)
+    # 리스트에 추가
+    new_image_arrays.append(new_image_array)
+
+# 모델에 이미지 입력하여 예측 수행 및 결과 출력
+class_names = ["Circle", "Rectangle", "Triangle"]
+
+for i, new_image_array in enumerate(new_image_arrays):
+    # 모델에 이미지 입력하여 예측 수행
+    predictions = model.predict(new_image_array)
+    # 예측 결과 출력
+    predicted_class_index = np.argmax(predictions)
+    predicted_class = class_names[predicted_class_index]
+    confidence = predictions[0][predicted_class_index]
+
+    print("Prediction for", new_image_paths[i])
+    print("Predicted Class:", predicted_class)
+    print("Confidence:", confidence)
+    print()
+```
+## 1.5 Result 
+1. Train Result 
+![image](https://github.com/2024-Adoor/Re_less/assets/137870180/47ee340a-6d64-40b4-84d4-de977317dd6a)
+![image](https://github.com/2024-Adoor/Re_less/assets/137870180/025d7747-871a-41e3-b5db-595e7c3547f4)
+
+- accuracy: 66.67% 
